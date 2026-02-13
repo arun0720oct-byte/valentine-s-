@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Week ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+overflow:hidden;
+transition:1s;
+}
+
+/* floating emojis */
+.emoji{
+position:absolute;
+font-size:42px;
+animation: floatUp linear infinite;
+opacity:0.9;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(110vh);opacity:0;}
+30%{opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* card */
+.card{
+background:white;
+padding:40px;
+width:90%;
+max-width:460px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 25px 50px rgba(0,0,0,0.3);
+z-index:2;
+}
+
+h1{font-size:34px;color:#e63946;}
+p{
+font-size:21px;
+line-height:1.9;
+color:#333;
+white-space:pre-line;
+}
+
+button{
+margin-top:30px;
+padding:16px 40px;
+border:none;
+border-radius:40px;
+background:#e63946;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* FINAL PAGE */
+.final-bg{
+background:linear-gradient(135deg,#1f1c2c,#928dab);
+}
+.final-card{
+border:2px solid transparent;
+background:
+linear-gradient(#fff,#fff) padding-box,
+linear-gradient(135deg,#ff4d6d,#ff9a9e) border-box;
+box-shadow:0 0 35px rgba(255,77,109,0.8);
+}
+.divider{
+margin:22px 0;
+font-size:28px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="emojis"></div>
+
+<div class="card" id="card">
+<h1 id="title"></h1>
+<p id="text"></p>
+<button id="btn" onclick="next()">Thank You 💌</button>
+</div>
+
+<script>
+let pages=[
+{
+t:"🌹 Rose Day",
+m:"Ye rose sirf ek flower nahi,\nye wo feeling hai jo main tumhe\nhar din dena chahta hoon 💗",
+e:["🌹","🌹","🌹"], s:500
+},
+{
+t:"💍 Propose Day",
+m:"Agar lafzon mein kehna ho,\nto bas itna hi —\nhar kahani mein main tumhe hi chunta hoon 🫶",
+e:["💍","💖"], s:800
+},
+{
+t:"🍫 Chocolate Day",
+m:"Chocolate ki tarah nahi,\ntum meri zindagi ki wo sweetness ho\njo kabhi khatam nahi hoti 😌❤️",
+e:["🍫","🍩","🍪"], s:450
+},
+{
+t:"🧸 Teddy Day",
+m:"Teddy ki kya zarurat,\njab main hi hoon na tumhara teddy 🧸❤️\nhamesha hug dene ke liye 🤗",
+e:["🧸","🤗"], s:600
+},
+{
+t:"🤞 Promise Day",
+m:"Perfect hone ka promise nahi,\npar dil se hamesha saath rehne ka wada ❤️",
+e:["🤞","❤️"], s:900
+},
+{
+t:"🤗 Hug Day",
+m:"Jab bhi meri yaad aaye,\nto bas mann mein mujhe yaad karke\nek tight hug kar lena 🫂❤️",
+e:["🤗","🫂"], s:500
+},
+{
+t:"😘 Kiss Day",
+m:"Ye kiss sirf lips ke liye nahi,\nye un feelings ke liye hai\njo dil se dil tak jaati hain 💋",
+e:["💋","😘"], s:650
+},
+{
+t:"❤️ Valentine’s Day",
+m:"Hiii baby 🎀\n\nHappy Valentine Day ❤️\n\nI know ki mai tumhe kuch de nhi sakta isliye...\napka hi jaisa thoda dimag laga ke bana lu 😌\n\nAnd I love uh so much betu 🎀❤️\n\nMai tumhe khona nhi chata,\nisliye shayad kabhi kabhi ladai bhi kr leta hu\nsorry 🥺\n\nAnd again I love you ❤️🫂\nHappy Valentine’s Day 💖",
+e:["❤️","✨","💖"], s:900, final:true
+}
+];
+
+let i=0,interval;
+
+function startEmojis(arr,speed){
+clearInterval(interval);
+document.getElementById("emojis").innerHTML="";
+interval=setInterval(()=>{
+let d=document.createElement("div");
+d.className="emoji";
+d.innerText=arr[Math.floor(Math.random()*arr.length)];
+d.style.left=Math.random()*90+"%";
+d.style.animationDuration=(5+Math.random()*3)+"s";
+document.getElementById("emojis").appendChild(d);
+setTimeout(()=>d.remove(),8000);
+},speed);
+}
+
+function next(){
+let p=pages[i];
+document.getElementById("title").innerText=p.t;
+document.getElementById("text").innerText=p.m;
+startEmojis(p.e,p.s);
+
+if(p.final){
+document.body.classList.add("final-bg");
+document.getElementById("card").classList.add("final-card");
+document.getElementById("btn").style.display="none";
+document.getElementById("text").innerHTML=
+"<div class='divider'>❤️ ✨ ❤️</div>"+p.m.replace(/\n/g,"<br>");
+}
+
+i++;
+}
+next();
+</script>
+
+</body>
+</html>
